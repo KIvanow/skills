@@ -205,7 +205,9 @@ fixing it.
 ## 6. Gates
 
 Run the project's gates before committing: its typecheck, tests, build and linters (look in the
-README, CONTRIBUTING, CLAUDE.md, package scripts, Makefile or CI workflow to find them).
+README, CONTRIBUTING, CLAUDE.md, package scripts, Makefile or CI workflow to find them). On
+someone else's PR, run them only as "Someone else's PR" under Arguments allows; otherwise say they
+were not run, and why.
 
 - When something fails, check whether it also fails on the base branch. Re-run only the failing
   tests there, for example in a temporary worktree of the base, not the whole suite, and remove
