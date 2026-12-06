@@ -6,8 +6,8 @@ argument-hint: "[effort: medium|high|xhigh] [PR numbers, or a time window like '
 
 # Review PRs
 
-One pass is: **read the ledger → pick the PRs → review each → verify → rank → draft → wait →
-post what the user names → record.** A later pass starts with "which of these had movement since
+One pass is: **read the ledger → pick the PRs → review each → verify → rank → pre-merge checks →
+draft → wait → post what the user names → record.** A later pass starts with "which of these had movement since
 the reviews?" and re-reviews only those.
 
 The user decides every status that goes out. You recommend and draft.
@@ -41,7 +41,7 @@ $(git rev-parse --path-format=absolute --git-common-dir)/review-prs/ledger.md
 
 Read it at the start. Per PR, it holds: the head commit reviewed, the effort, the findings with
 severity and likelihood, the status drafted, and the status and time actually posted, if any.
-Update it after drafting (step 5) and after posting (step 7).
+Update it after drafting (step 6) and after posting (step 7).
 
 ## 1. Pick the PRs
 
@@ -88,7 +88,7 @@ own isolated worktree, so checkouts don't collide. Brief each one with:
 - the CI state (`gh pr checks <N>`), noting fork runs that wait for maintainer approval. For a
   failing check, look at the same workflow's recent runs on other branches: if it fails
   everywhere, it is a repository problem to report separately, not a finding against this PR;
-- a recommended status (step 5) with one line of reasoning;
+- a recommended status (step 6) with one line of reasoning;
 - a draft review message in the user's voice: plain, direct, file:line for each point, no
   filler, no emojis, no mention of the agent;
 - read only toward the forge: no comments, no reviews, no pushes, no state changes;
@@ -125,30 +125,7 @@ Rank every finding across all PRs by severity first, then likelihood:
 
 A merge conflict with the base is high severity and certain: the PR can't merge.
 
-## 5. Draft
-
-Write all the drafts to one file in the scratchpad, one section per PR with its status, and give
-the user its full path. In the reply, show:
-
-1. a status table: PR, author, proposed status, one-line reason;
-2. the findings ranked by severity and likelihood, deduplicated across PRs;
-3. cross-PR notes: overlaps, the order to merge in, dependencies on unmerged work;
-4. anything a reviewer did to the environment (stopped containers, left worktrees).
-
-Proposed statuses:
-
-- **REQUEST_CHANGES**: a confirmed defect of medium severity or more, an unaddressed must-fix
-  from an earlier review, or the PR doesn't merge.
-- **COMMENT**: good, but it needs a rebase whose risks you want the author to see first.
-- **APPROVE**: nothing blocking is left. Put the remaining items in the message as non-blocking.
-  An approval also clears the user's own stale change request.
-- **Approval stands**: the user already approved, the approval still counts (step 6), and what
-  changed since does nothing beyond what the approval asked for. Post nothing. Offer a one-line
-  acknowledgement the user can leave when merging, if they want one.
-
-Stop and wait for the user.
-
-## 6. Pre-merge checks
+## 5. Pre-merge checks
 
 Before drafting an approval, check what would still stop the merge, and put it in the message:
 
@@ -162,6 +139,29 @@ Before drafting an approval, check what would still stop the merge, and put it i
 - trailers the project doesn't want (tool co-authors);
 - fork CI waiting for maintainer approval;
 - a stale version number or changelog claim in the PR body.
+
+## 6. Draft
+
+Write all the drafts to one file in the scratchpad, or in a temporary file outside the
+repository, one section per PR with its status, and give the user its full path. In the reply, show:
+
+1. a status table: PR, author, proposed status, one-line reason;
+2. the findings ranked by severity and likelihood, deduplicated across PRs;
+3. cross-PR notes: overlaps, the order to merge in, dependencies on unmerged work;
+4. anything a reviewer did to the environment (stopped containers, left worktrees).
+
+Proposed statuses:
+
+- **REQUEST_CHANGES**: a confirmed defect of medium severity or more, an unaddressed must-fix
+  from an earlier review, or the PR doesn't merge.
+- **COMMENT**: good, but it needs a rebase whose risks you want the author to see first.
+- **APPROVE**: nothing blocking is left. Put the remaining items in the message as non-blocking.
+  An approval also clears the user's own stale change request.
+- **Approval stands**: the user already approved, the approval still counts (step 5), and what
+  changed since does nothing beyond what the approval asked for. Post nothing. Offer a one-line
+  acknowledgement the user can leave when merging, if they want one.
+
+Stop and wait for the user.
 
 ## 7. Post
 
