@@ -16,15 +16,17 @@ Its sibling, [review-loop](../review-loop/), is for your own PR: fix, commit, pu
 3. **Review each PR** with its own read-only reviewer in an isolated worktree, at the effort you
    name: `medium` (the diff), `high` (plus the code around it and earlier feedback) or `xhigh`
    (several reviewers per PR, each on a different angle). Each one checks that the PR still merges
-   with the current base.
-4. **Verify** every finding against the code, and check across PRs for overlaps and conflicts.
+   with the current base. Code from authors outside the repository is only read, never run,
+   unless you allow it.
+4. **Verify** every finding against the code again before it can go out under your name, and
+   check across PRs for overlaps and conflicts.
 5. **Rank** everything by severity and likelihood.
-6. **Draft** a status (approve, request changes or comment) and a message per PR, into one file.
+6. **Draft** a status (approve, request changes or comment) and a message per PR, each in its own file.
    Approvals also name what would still block the merge, such as unsigned commits. When you
    already approved and the new push only did what you asked, it says your approval stands and
    drafts nothing. A push after your approval is compared tree to tree, so a re-signed or rebased
    branch isn't mistaken for new code.
-7. **Post** only the PRs and statuses you name, from the file you saw, and return the links.
+7. **Post** only the PRs and statuses you name, each from the file you saw, and return the links.
 
 It never posts, approves or merges anything you did not name.
 
